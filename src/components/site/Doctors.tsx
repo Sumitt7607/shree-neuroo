@@ -27,7 +27,7 @@ export function Doctors() {
             className="w-full max-w-5xl glass rounded-[2rem] overflow-hidden grid md:grid-cols-[1fr_1.4fr]"
           >
             {/* ── Left: Doctor Photo ── */}
-            <div className="relative hidden md:block min-h-[420px] overflow-hidden">
+            <div className="relative w-full h-80 md:h-auto overflow-hidden">
               <img
                 src={drPitamber}
                 alt="Dr. Pitamber Behuria"

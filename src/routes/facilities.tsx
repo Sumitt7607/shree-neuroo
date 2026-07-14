@@ -140,7 +140,7 @@ function Facilities() {
             <img
               src={drDeskImg}
               alt="Dr. Pitamber Behuria at Shree Neuro Clinic"
-              className="w-full h-full object-cover object-[center_65%]"
+              className="w-full h-full object-cover object-[center_28%]"
               loading="lazy"
             />
           </div>
