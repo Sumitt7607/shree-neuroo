@@ -162,7 +162,7 @@ function About() {
       <Nav />
 
       {/* ── HERO BANNER ─────────────────────────────────────────── */}
-      <section className="relative pt-32 pb-16 px-4 sm:px-6 text-center overflow-hidden bg-gradient-to-b from-muted/40 to-background">
+      <section className="relative pt-44 md:pt-48 pb-16 px-4 sm:px-6 text-center overflow-hidden bg-gradient-to-b from-muted/40 to-background">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,hsl(var(--primary)/0.08),transparent_70%)] pointer-events-none" />
         <motion.div
           initial={{ opacity: 0, y: 24 }}

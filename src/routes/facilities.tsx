@@ -114,7 +114,7 @@ function Facilities() {
       <Nav />
 
       {/* Hero */}
-      <section className="pt-36 pb-12 px-4 sm:px-6 relative overflow-hidden">
+      <section className="pt-44 md:pt-48 pb-12 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[400px] rounded-full bg-primary/6 blur-3xl -z-10" />
         <div className="container mx-auto max-w-5xl">
           <Breadcrumbs crumbs={[{ label: "Facilities", href: "/facilities" }]} />

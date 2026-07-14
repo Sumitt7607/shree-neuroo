@@ -92,13 +92,13 @@ export function Nav() {
         </div>
       </div>
 
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-28 flex items-center justify-between">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 h-20 md:h-28 flex items-center justify-between">
         {/* Left: Logo */}
         <Link to="/" className="flex items-center gap-2 group shrink-0">
           <img
             src={logoImg}
             alt="Shree Neuro Clinic"
-            className="h-24 md:h-28 w-auto max-w-[280px] md:max-w-[360px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+            className="h-16 md:h-24 w-auto max-w-[240px] md:max-w-[360px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </Link>
 

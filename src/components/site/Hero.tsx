@@ -29,7 +29,7 @@ export function Hero() {
       <div className="hidden md:block absolute top-1/3 -left-20 w-72 h-72 rounded-full bg-primary/15 blur-3xl animate-pulse-glow" />
       <div className="hidden md:block absolute bottom-20 -right-24 w-80 h-80 rounded-full bg-accent/10 blur-3xl animate-pulse-glow" style={{ animationDelay: "2s" }} />
 
-      <motion.div style={{ y: textY, opacity }} className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-16">
+      <motion.div style={{ y: textY, opacity }} className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-44 md:pt-48 pb-16">
 
         <h1 className="font-display text-[clamp(2.4rem,7vw,7rem)] leading-[0.95] tracking-tighter max-w-5xl">
           {"Healing the mind,".split(" ").map((w, i) => (

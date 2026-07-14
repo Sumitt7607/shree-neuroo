@@ -90,7 +90,7 @@ function Contact() {
       <Nav />
 
       {/* Hero */}
-      <section className="pt-36 pb-10 px-4 sm:px-6 relative overflow-hidden">
+      <section className="pt-44 md:pt-48 pb-10 px-4 sm:px-6 relative overflow-hidden">
         <div className="absolute top-0 left-1/4 w-[400px] h-[400px] rounded-full bg-primary/6 blur-3xl -z-10" />
         <div className="container mx-auto max-w-6xl">
           <Breadcrumbs crumbs={[{ label: "Contact", href: "/contact" }]} />
