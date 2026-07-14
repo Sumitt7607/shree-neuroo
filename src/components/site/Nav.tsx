@@ -62,11 +62,11 @@ export function Nav() {
           <div className="flex items-center gap-4 sm:gap-6">
             <span className="flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 opacity-90" />
-              Bhubaneswar
+              Cuttack, Odisha
             </span>
             <span className="hidden sm:flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 opacity-90" />
-              Monday - Friday (08AM - 11AM) & (04PM - 07PM)
+              Monday - Saturday (09:00 AM - 08:00 PM)
             </span>
           </div>
 

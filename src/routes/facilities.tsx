@@ -136,11 +136,11 @@ function Facilities() {
       {/* Clinic image */}
       <section className="pb-10 px-4 sm:px-6">
         <div className="container mx-auto max-w-5xl">
-          <div className="rounded-3xl overflow-hidden aspect-[21/8]">
+          <div className="rounded-3xl overflow-hidden aspect-[16/11] md:aspect-[2/1] max-h-[500px]">
             <img
               src={drDeskImg}
               alt="Dr. Pitamber Behuria at Shree Neuro Clinic"
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-[center_65%]"
               loading="lazy"
             />
           </div>
