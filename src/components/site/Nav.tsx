@@ -28,26 +28,44 @@ const links = [
 export function Nav() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const [visible, setVisible] = React.useState(true);
+  const lastScrollY = React.useRef(0);
   const [openDropdown, setOpenDropdown] = React.useState<string | null>(null);
   const location = useLocation();
 
   React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      setScrolled(currentScrollY > 40);
+
+      if (currentScrollY < 10 || isOpen) {
+        setVisible(true);
+      } else if (currentScrollY > lastScrollY.current) {
+        setVisible(false);
+      } else {
+        setVisible(true);
+      }
+      
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isOpen]);
 
   // Close dropdown on route change
   React.useEffect(() => {
     setOpenDropdown(null);
     setIsOpen(false);
+    setVisible(true);
   }, [location.pathname]);
 
   return (
     <motion.header
-      initial={{ y: -120, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ y: -160, opacity: 0 }}
+      animate={{ y: visible ? 0 : -160, opacity: visible ? 1 : 0 }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
       className={cn(
         "fixed top-0 inset-x-0 z-50 w-full transition-all duration-300",
         scrolled
