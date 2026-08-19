@@ -65,7 +65,7 @@ function Blogs() {
               — Neurology insights
             </p>
             <h1 className="font-display text-5xl sm:text-6xl md:text-8xl leading-[0.9] max-w-4xl">
-              Brain health, <span className="italic text-gradient">explained.</span>
+              Brain health, <span className="text-gradient">explained.</span>
             </h1>
             <p className="mt-6 text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
               Expert insights on neurological health, treatment advances, and patient education —

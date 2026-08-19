@@ -1,295 +1,222 @@
 import * as React from "react";
 import { Reveal } from "./Reveal";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight, Star, Quote } from "lucide-react";
+
+import patientAnjali from "@/assets/patient-anjali.png";
+import patientRajesh from "@/assets/patient-rajesh.png";
+import patientPriya from "@/assets/patient-priya.png";
+import patientSuresh from "@/assets/patient-suresh.png";
+import patientSunita from "@/assets/patient-sunita.png";
+import patientAmitabh from "@/assets/patient-amitabh.png";
 
 const testimonials = [
   {
-    category: "Migraine Relief",
-    categoryBg: "bg-rose-600",
     name: "Anjali Sharma",
-    qualification: "Chronic Migraine Patient",
-    detail: "Treated by Dr. R. K. Sen • 2025",
+    location: "Cuttack, Odisha",
+    condition: "Migraine Relief",
+    detail: "Treated by Dr. Pitamber Beharia",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face",
-    text: "I had years of intense migraines that disrupted my work. The custom therapy plan here was life-changing. I am now fully migraine-free and back to my routine!",
+    avatar: patientAnjali,
+    text: "I suffered from debilitating migraines for over 4 years. Dr. Pitamber Beharia diagnosed the root cause and created a personalized treatment plan. I am now completely pain-free!",
   },
   {
-    category: "Stroke Care",
-    categoryBg: "bg-orange-600",
-    name: "Priya Patel",
-    qualification: "Rehabilitation Success",
-    detail: "Underwent 3-Month Rehab • 2026",
+    name: "Rajesh Das",
+    location: "Bhubaneswar",
+    condition: "Stroke Care & Rehab",
+    detail: "Underwent 3-Month Rehab",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face",
-    text: "My father lost movement on his left side after a stroke. The dedication of the physical therapy team here was beyond words. He is now walking independently!",
+    avatar: patientRajesh,
+    text: "After my stroke, my right hand was paralyzed. The dedicated neuro-rehabilitation team at Shree Neuro Clinic helped me regain full mobility. Truly life-saving care!",
   },
   {
-    category: "Spine Health",
-    categoryBg: "bg-red-700",
-    name: "Amit Verma",
-    qualification: "Spinal Decompression",
-    detail: "Post-op Care Plan • 2025",
+    name: "Priya Mohanty",
+    location: "Cuttack, Odisha",
+    condition: "Vertigo & Balance",
+    detail: "Vestibular Rehabilitation",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
-    text: "The spinal treatment was precise and clear. They guided me through every recovery milestone. I felt cared for as a human, not just a clinical case number.",
+    avatar: patientPriya,
+    text: "Severe dizziness made it impossible for me to walk or work. The specialized maneuvers and balance exercises cured my vertigo within two sessions. Extremely grateful!",
   },
   {
-    category: "General Neuro",
-    categoryBg: "bg-amber-600",
-    name: "Vikram Malhotra",
-    qualification: "Sleep Disorder Therapy",
-    detail: "Neurological Sleep Analysis • 2026",
+    name: "Suresh Patnaik",
+    location: "Rourkela",
+    condition: "Parkinson's Care",
+    detail: "Long-term Management",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face",
-    text: "Persistent insomnia was ruining my focus. Their diagnostic study identified the neurological cause and helped rewire my sleep cycle. Restorative sleep is back!",
+    avatar: patientSuresh,
+    text: "Dr. Beharia's empathetic approach and precise medication adjustments helped control my tremors significantly. The staff treats every patient with immense warmth.",
   },
   {
-    category: "Pediatric",
-    categoryBg: "bg-rose-500",
-    name: "Meera Deshmukh",
-    qualification: "Parent of Patient",
-    detail: "Developmental Care • 2024",
+    name: "Sunita Mishra",
+    location: "Puri",
+    condition: "Seizure Control",
+    detail: "Pediatric & Family Care",
     rating: 5,
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
-    text: "Finding a compassionate pediatric neurologist was crucial. Dr. Sen's warmth and patience made my child feel completely safe and excited for visits.",
+    avatar: patientSunita,
+    text: "My daughter was experiencing frequent seizures. After thorough EEG testing and proper medication, she has been seizure-free for over a year. Thank you Shree Neuro Clinic!",
+  },
+  {
+    name: "Amitabh Roy",
+    location: "Balasore",
+    condition: "Spine & Nerve Care",
+    detail: "Non-Surgical Therapy",
+    rating: 5,
+    avatar: patientAmitabh,
+    text: "The severe nerve pain radiating down my leg was unbearable. The non-surgical therapy and guidance restored my walking ability completely.",
   },
 ];
 
 export function Testimonials() {
-  const [activeIndex, setActiveIndex] = React.useState(1); // Priya Patel active by default
-  const [isMobile, setIsMobile] = React.useState(false);
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+  const [itemsPerPage, setItemsPerPage] = React.useState(3);
 
   React.useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
+      if (window.innerWidth < 640) {
+        setItemsPerPage(1);
+      } else if (window.innerWidth < 1024) {
+        setItemsPerPage(2);
+      } else {
+        setItemsPerPage(3);
+      }
     };
+
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const totalPages = Math.ceil(testimonials.length / itemsPerPage);
+
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+    setCurrentIndex((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => (prev === totalPages - 1 ? 0 : prev + 1));
   };
 
-  const getIndexDiff = (index: number, current: number, total: number) => {
-    let diff = index - current;
-    while (diff > total / 2) diff -= total;
-    while (diff < -total / 2) diff += total;
-    return diff;
-  };
-
-  const getCardStyles = (diff: number) => {
-    if (diff === 0) {
-      return {
-        scale: 1.02,
-        rotate: 0,
-        x: 0,
-        y: 0,
-        opacity: 1,
-        zIndex: 30,
-      };
-    }
-
-    const xOffset = isMobile ? 30 : 280;
-    const rotation = isMobile ? 3 : 6;
-
-    if (diff === -1) {
-      return {
-        scale: isMobile ? 0.85 : 0.9,
-        rotate: -rotation,
-        x: -xOffset,
-        y: isMobile ? 10 : 20,
-        opacity: isMobile ? 0.2 : 0.6,
-        zIndex: 20,
-      };
-    }
-    if (diff === 1) {
-      return {
-        scale: isMobile ? 0.85 : 0.9,
-        rotate: rotation,
-        x: xOffset,
-        y: isMobile ? 10 : 20,
-        opacity: isMobile ? 0.2 : 0.6,
-        zIndex: 20,
-      };
-    }
-
-    // Hidden cards
-    return {
-      scale: 0.75,
-      rotate: diff < 0 ? -12 : 12,
-      x: diff < 0 ? -xOffset * 1.6 : xOffset * 1.6,
-      y: 35,
-      opacity: 0,
-      zIndex: 10,
-    };
-  };
+  const currentItems = testimonials.slice(
+    currentIndex * itemsPerPage,
+    currentIndex * itemsPerPage + itemsPerPage
+  );
 
   return (
-    <section id="testimonials" className="relative py-10 md:py-16 px-4 sm:px-6 overflow-hidden">
+    <section id="testimonials" className="py-16 md:py-24 px-4 sm:px-6 bg-[#f8fafc] border-t border-slate-200/60">
       <div className="container mx-auto max-w-7xl">
-        <div className="text-center mb-16">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <Reveal>
-            <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— Patient stories</p>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[0.95] max-w-3xl mx-auto">
-              What our patients <span className="italic text-gradient">say.</span>
+            <span className="text-xs uppercase tracking-widest font-semibold text-blue-600 mb-2 block">
+              Patient Stories & Recovery
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-[#1b2533] tracking-tight mb-4">
+              What Our Patients Say
             </h2>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Real experiences from patients treated at Shree Neuro Clinic under the expert care of Dr. Pitamber Beharia.
+            </p>
           </Reveal>
         </div>
 
-        {/* Carousel Container */}
-        <div className="relative w-full max-w-5xl mx-auto h-[380px] md:h-[340px] flex items-center justify-center">
-          {testimonials.map((t, i) => {
-            const diff = getIndexDiff(i, activeIndex, testimonials.length);
-            const isCenter = diff === 0;
-
-            return (
-              <motion.div
-                key={i}
-                animate={getCardStyles(diff)}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 25,
-                }}
-                onClick={() => {
-                  if (!isCenter) {
-                    setActiveIndex(i);
-                  }
-                }}
-                className={cn(
-                  "absolute w-[88%] sm:w-[440px] md:w-[500px] h-[300px] md:h-[260px]",
-                  "glass rounded-3xl p-6 md:p-8 flex flex-col justify-between select-none cursor-pointer",
-                  "shadow-elegant transition-all duration-300",
-                  isCenter
-                    ? "shadow-[0_20px_50px_rgba(0,0,0,0.12)] border-primary/20 bg-background/90"
-                    : "shadow-sm border-border/40 bg-background/60 hover:bg-background/80"
-                )}
-              >
-                {/* Soft gradient flare in the top right */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-orange-500/10 via-rose-500/5 to-transparent rounded-tr-3xl pointer-events-none" />
-
-                {/* Category Pill */}
-                <span
-                  className={cn(
-                    "absolute -top-3.5 left-8 px-4 py-1 rounded-full text-xs font-semibold text-white shadow-md z-40 transition-transform duration-300",
-                    t.categoryBg,
-                    isCenter ? "scale-100" : "scale-90"
-                  )}
+        {/* Clean, Non-Overlapping Testimonial Grid Container */}
+        <div className="relative">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentIndex}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {currentItems.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
                 >
-                  {t.category}
-                </span>
-
-                {/* Header Profile Row */}
-                <div className="flex gap-4 items-center relative z-10">
-                  {/* Avatar Circle with Badge */}
-                  <div className="relative">
-                    <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-primary/20 overflow-hidden bg-muted">
-                      <img
-                        src={t.avatar}
-                        alt={t.name}
-                        className="w-full h-full object-cover"
-                      />
+                  <div>
+                    {/* Header: Condition Pill + Rating */}
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-100">
+                        {item.condition}
+                      </span>
+                      <div className="flex gap-0.5 text-amber-400">
+                        {Array.from({ length: item.rating }).map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                        ))}
+                      </div>
                     </div>
-                    {/* Checkmark Badge */}
-                    <span className="absolute bottom-0 right-0 w-5 h-5 md:w-6 md:h-6 rounded-full bg-primary text-white flex items-center justify-center border-2 border-background shadow-sm">
-                      <svg className="w-3 h-3 fill-none stroke-current stroke-[3px]" viewBox="0 0 24 24">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
+
+                    {/* Quote Text */}
+                    <div className="relative mb-6">
+                      <Quote className="w-8 h-8 text-slate-200 absolute -top-3 -left-2 -z-0 rotate-180" />
+                      <p className="text-slate-700 text-sm leading-relaxed relative z-10 font-normal italic">
+                        "{item.text}"
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Name and Professional details */}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-display text-lg md:text-xl font-bold text-foreground truncate leading-tight">
-                      {t.name}
-                    </h3>
-                    <p className="text-primary font-semibold text-xs md:text-sm mt-0.5">
-                      {t.qualification}
-                    </p>
-                    <p className="text-muted-foreground text-[10px] md:text-xs">
-                      {t.detail}
-                    </p>
-
-                    {/* Stars */}
-                    <div className="flex gap-0.5 mt-1.5">
-                      {Array.from({ length: t.rating }).map((_, starIndex) => (
-                        <svg
-                          key={starIndex}
-                          className="w-4 h-4 fill-primary text-primary"
-                          viewBox="0 0 20 20"
-                        >
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      ))}
+                  {/* Patient Profile Footer */}
+                  <div className="flex items-center gap-3.5 pt-4 border-t border-slate-100">
+                    <img
+                      src={item.avatar}
+                      alt={item.name}
+                      className="w-12 h-12 rounded-full object-cover border border-slate-200 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-sm text-[#1b2533] truncate">
+                        {item.name}
+                      </h4>
+                      <p className="text-xs text-slate-500 truncate">
+                        {item.location} • <span className="text-blue-600 font-medium">{item.detail}</span>
+                      </p>
                     </div>
                   </div>
                 </div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
-                {/* Quote Section */}
-                <div className="relative mt-4 flex-1 flex items-center z-10">
-                  <span className="absolute -left-2 -top-3 font-serif text-3xl text-orange-500/20 pointer-events-none">
-                    “
-                  </span>
-                  <p className="font-display italic text-sm md:text-base text-muted-foreground/90 pl-3 pr-3 leading-relaxed line-clamp-3">
-                    {t.text}
-                  </p>
-                  <span className="absolute -right-2 -bottom-2 font-serif text-3xl text-orange-500/20 pointer-events-none">
-                    ”
-                  </span>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+          {/* Carousel Navigation Controls */}
+          <div className="flex items-center justify-center gap-4 mt-10">
+            {/* Previous Button */}
+            <button
+              onClick={handlePrev}
+              className="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-[#1b2533] flex items-center justify-center transition shadow-xs active:scale-95 cursor-pointer"
+              aria-label="Previous testimonials"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
 
-        {/* Carousel Controls at the Bottom */}
-        <div className="flex items-center justify-center gap-6 mt-12 relative z-40">
-          {/* Previous Button */}
-          <button
-            onClick={handlePrev}
-            className="w-11 h-11 rounded-full border border-border bg-background/50 hover:bg-muted flex items-center justify-center text-foreground hover:border-primary/30 transition shadow-sm"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
+            {/* Dots Indicator */}
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, pageIdx) => (
+                <button
+                  key={pageIdx}
+                  onClick={() => setCurrentIndex(pageIdx)}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentIndex === pageIdx
+                      ? "w-8 bg-[#1b2533]"
+                      : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                  aria-label={`Go to page ${pageIdx + 1}`}
+                />
+              ))}
+            </div>
 
-          {/* Indicators */}
-          <div className="flex items-center gap-2">
-            {testimonials.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveIndex(i)}
-                className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  activeIndex === i
-                    ? "w-8 bg-primary"
-                    : "w-2 bg-primary/20 hover:bg-primary/40"
-                )}
-                aria-label={`Go to slide ${i + 1}`}
-              />
-            ))}
+            {/* Next Button */}
+            <button
+              onClick={handleNext}
+              className="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 text-[#1b2533] flex items-center justify-center transition shadow-xs active:scale-95 cursor-pointer"
+              aria-label="Next testimonials"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
-
-          {/* Next Button */}
-          <button
-            onClick={handleNext}
-            className="w-11 h-11 rounded-full border border-border bg-background/50 hover:bg-muted flex items-center justify-center text-foreground hover:border-primary/30 transition shadow-sm"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
         </div>
       </div>
     </section>
   );
 }
-
-

@@ -123,7 +123,7 @@ function Facilities() {
               — Our infrastructure
             </p>
             <h1 className="font-display text-5xl sm:text-6xl md:text-8xl leading-[0.9] max-w-4xl">
-              World-class <span className="italic text-gradient">neurological labs.</span>
+              World-class <span className="text-gradient">neurological labs.</span>
             </h1>
             <p className="mt-6 text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed">
               Every diagnostic and therapeutic tool you need — under one roof, run by specialists
@@ -200,7 +200,7 @@ function Facilities() {
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/10 blur-3xl" />
             <div className="relative">
               <h2 className="font-display text-primary-foreground text-4xl md:text-6xl mb-4">
-                Ready to visit our <span className="italic">clinic?</span>
+                Ready to visit our clinic?
               </h2>
               <p className="text-primary-foreground/80 max-w-xl mx-auto text-sm md:text-base mb-8">
                 Book a consultation and experience state-of-the-art neurological care in a calm,

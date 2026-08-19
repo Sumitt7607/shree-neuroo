@@ -213,7 +213,7 @@ function About() {
             </p>
             <h2 className="font-display text-4xl md:text-5xl leading-tight mb-5">
               Leading the Way in Advanced{" "}
-              <span className="italic text-gradient">Neurological Excellence</span>
+              <span className="text-gradient">Neurological Excellence</span>
             </h2>
             <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-4">
               Since 2000, Shree Neuro Clinic has been at the forefront of neurological medicine in
@@ -489,7 +489,7 @@ function About() {
               </p>
               <h2 className="font-display text-4xl md:text-6xl mb-5 leading-tight">
                 Ready to Prioritize Your{" "}
-                <span className="italic text-gradient">Neurological Health?</span>
+                <span className="text-gradient">Neurological Health?</span>
               </h2>
               <p className="text-white/60 text-sm max-w-lg mx-auto mb-8 leading-relaxed">
                 Book a consultation with our specialist team today. Most appointments are confirmed

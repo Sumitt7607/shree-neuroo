@@ -18,7 +18,7 @@ export function BookCTA() {
           <div className="relative">
             <p className="text-sm uppercase tracking-[0.3em] text-primary-foreground/80 mb-4 md:mb-6">— Book an opinion</p>
             <h2 className="font-display text-primary-foreground text-4xl sm:text-5xl md:text-7xl leading-[0.95] max-w-3xl mx-auto">
-              Ready when <span className="italic">you are.</span>
+              Ready when you are.
             </h2>
             <p className="mt-4 md:mt-6 text-primary-foreground/90 max-w-xl mx-auto text-sm md:text-base">
               Book a consultation with our specialists. Most appointments confirmed within 24 hours.

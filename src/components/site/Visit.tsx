@@ -8,7 +8,7 @@ export function Visit() {
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— Visit us</p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-            Visit our <span className="italic text-gradient">clinic.</span>
+            Visit our <span className="text-gradient">clinic.</span>
           </h2>
         </Reveal>
 

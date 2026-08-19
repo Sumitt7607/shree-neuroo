@@ -17,7 +17,7 @@ export function FAQ() {
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— FAQ</p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[0.95]">
-            Questions, <span className="italic text-gradient">answered.</span>
+            Questions, <span className="text-gradient">answered.</span>
           </h2>
         </Reveal>
 

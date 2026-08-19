@@ -27,7 +27,7 @@ export function WhyUs() {
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4 text-center">— Why choose us</p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[0.95] text-center max-w-4xl mx-auto">
-            Why choose <span className="italic text-gradient">Shree Neuro.</span>
+            Why choose <span className="text-gradient">Shree Neuro.</span>
           </h2>
         </Reveal>
 

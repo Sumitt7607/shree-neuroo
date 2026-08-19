@@ -70,7 +70,7 @@ function Sitemap() {
       <main className="container mx-auto max-w-5xl px-4 sm:px-6 pt-36 pb-20">
         <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— Site navigation</p>
         <h1 className="font-display text-5xl md:text-7xl leading-tight mb-14">
-          Sitemap <span className="italic text-gradient">overview.</span>
+          Sitemap <span className="text-gradient">overview.</span>
         </h1>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

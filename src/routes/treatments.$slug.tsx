@@ -336,7 +336,7 @@ function TreatmentDetail() {
           <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-white/5 blur-3xl" />
           <div className="relative">
             <h2 className="font-display text-primary-foreground text-4xl md:text-6xl leading-[0.95] mb-4">
-              Concerned about <span className="italic">{t.title}?</span>
+              Concerned about {t.title}?
             </h2>
             <p className="text-primary-foreground/90 mb-8 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
               Book a priority consultation with Dr. Pitamber Behuria. Most appointments are

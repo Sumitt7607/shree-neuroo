@@ -162,7 +162,7 @@ function Treatments() {
           <Breadcrumbs crumbs={[{ label: "What We Treat", href: "/treatments" }]} />
           <Reveal>
             <h1 className="font-display text-5xl sm:text-6xl md:text-8xl leading-[0.9] mt-6 mb-6">
-              What We <span className="italic text-gradient">Treat</span>
+              What We <span className="text-gradient">Treat</span>
             </h1>
             <p className="mt-6 text-muted-foreground text-base md:text-lg max-w-2xl leading-relaxed mx-auto">
               Expert diagnosis and treatments for a wide range of neurological conditions,

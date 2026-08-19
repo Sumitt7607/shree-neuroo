@@ -17,7 +17,7 @@ export function Blog({ posts }: { posts?: BlogPost[] }) {
           <Reveal>
             <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— Journal</p>
             <h2 className="font-display text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-              From the <span className="italic text-gradient">blog.</span>
+              From the <span className="text-gradient">blog.</span>
             </h2>
           </Reveal>
           <Link

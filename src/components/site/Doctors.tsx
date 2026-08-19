@@ -1,5 +1,6 @@
 import { Reveal } from "./Reveal";
 import { motion } from "framer-motion";
+import { MessageCircle } from "lucide-react";
 import drPitamber from "@/assets/dr-pitamber.jpg";
 
 const stats = [
@@ -14,7 +15,7 @@ export function Doctors() {
         <Reveal>
           <p className="text-sm uppercase tracking-[0.3em] text-primary/90 mb-4">— The team</p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[0.95] max-w-3xl">
-            Meet our <span className="italic text-gradient">specialist.</span>
+            Meet our <span className="text-gradient">specialist.</span>
           </h2>
         </Reveal>
 
@@ -69,12 +70,24 @@ export function Doctors() {
                 ))}
               </div>
 
-              <a
-                href="/#book"
-                className="inline-flex items-center gap-2 text-sm font-medium text-foreground border-b-2 border-foreground pb-0.5 w-fit hover:text-primary hover:border-primary transition"
-              >
-                Book appointment with me
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://wa.me/919938541722?text=Hello%20Dr.%20Pitamber%20Behuria,%20I%20would%20like%20to%20learn%20more%20and%20book%20a%20consultation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm transition shadow-sm"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Learn More About Dr. Behuria
+                </a>
+
+                <a
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-blue-600 border-b border-slate-300 hover:border-blue-600 pb-0.5 transition"
+                >
+                  View Full Profile →
+                </a>
+              </div>
             </div>
           </motion.article>
         </div>
